@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acessar Projeto</title>
+    
+    <!-- Pré-carregamento e fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    <!-- Fundo de suspense escuro e sutil -->
+    <div class="background-suspense"></div>
+
+    <!-- O Botão Central e Único -->
+    <div class="btn-suspense-wrapper">
+        <a href="#" id="enter-btn" class="btn-suspense">
+            <span>Descubra</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="M12 5l7 7-7 7"></path>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Container da Animação de Transição (Bandeira da Coreia do Sul) -->
+    <div class="transition-overlay" id="transition-overlay">
+        <!-- Fundo branco da bandeira que se expande -->
+        <div class="flag-bg"></div>
+        
+        <!-- Elementos da bandeira em SVG para perfeição geométrica -->
+        <div class="flag-svg-container">
+            <svg id="sk-flag" viewBox="0 0 72 48" width="100%" height="100%" class="sk-flag-svg">
+              <g class="flag-center">
+                  <!-- Diagonal Principal (Taegeuk e Geon/Gon) -->
+                  <g transform="translate(36,24) rotate(-33.69)">
+                      <!-- Taegeuk -->
+                      <g class="taegeuk-group">
+                          <circle r="12" fill="#0047A0" />
+                          <path d="M0,-12 A12,12 0 0,1 0,12 A6,6 0 0,0 0,0 A6,6 0 0,1 0,-12" fill="#CD2E3A" />
+                      </g>
+                      
+                      <!-- Top Left: Geon -->
+                      <g transform="translate(0, -22)">
+                          <g class="trigram tg-tl">
+                              <rect x="-6" y="-3.5" width="12" height="2" fill="#000" />
+                              <rect x="-6" y="-1" width="12" height="2" fill="#000" />
+                              <rect x="-6" y="1.5" width="12" height="2" fill="#000" />
+                          </g>
+                      </g>
+                      
+                      <!-- Bottom Right: Gon -->
+                      <g transform="translate(0, 22)">
+                          <g class="trigram tg-br">
+                              <rect x="-6" y="-3.5" width="5.5" height="2" fill="#000" />
+                              <rect x="0.5" y="-3.5" width="5.5" height="2" fill="#000" />
+                              <rect x="-6" y="-1" width="5.5" height="2" fill="#000" />
+                              <rect x="0.5" y="-1" width="5.5" height="2" fill="#000" />
+                              <rect x="-6" y="1.5" width="5.5" height="2" fill="#000" />
+                              <rect x="0.5" y="1.5" width="5.5" height="2" fill="#000" />
+                          </g>
+                      </g>
+                  </g>
+                  
+                  <!-- Diagonal Secundária (Gam/Ri) -->
+                  <g transform="translate(36,24) rotate(33.69)">
+                      <!-- Top Right: Gam -->
+                      <g transform="translate(0, -22)">
+                          <g class="trigram tg-tr">
+                              <rect x="-6" y="-3.5" width="5.5" height="2" fill="#000" />
+                              <rect x="0.5" y="-3.5" width="5.5" height="2" fill="#000" />
+                              <rect x="-6" y="-1" width="12" height="2" fill="#000" />
+                              <rect x="-6" y="1.5" width="5.5" height="2" fill="#000" />
+                              <rect x="0.5" y="1.5" width="5.5" height="2" fill="#000" />
+                          </g>
+                      </g>
+                      
+                      <!-- Bottom Left: Ri -->
+                      <g transform="translate(0, 22)">
+                          <g class="trigram tg-bl">
+                              <rect x="-6" y="-3.5" width="12" height="2" fill="#000" />
+                              <rect x="-6" y="-1" width="5.5" height="2" fill="#000" />
+                              <rect x="0.5" y="-1" width="5.5" height="2" fill="#000" />
+                              <rect x="-6" y="1.5" width="12" height="2" fill="#000" />
+                          </g>
+                      </g>
+                  </g>
+              </g>
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('enter-btn').addEventListener('click', function(e) {
+            e.preventDefault(); 
+            
+            const overlay = document.getElementById('transition-overlay');
+            const btnWrapper = document.querySelector('.btn-suspense-wrapper');
+            const targetUrl = 'https://calmestash.github.io/Trabalho-Geo/';
+            
+            // Suaviza a saída do botão primeiro
+            btnWrapper.style.opacity = '0';
+            btnWrapper.style.transform = 'scale(0.8)';
+            btnWrapper.style.transition = 'all 0.6s ease';
+            
+            // Inicia o crescimento do "flash" branco atrasado para ser mais teatral
+            setTimeout(() => {
+                overlay.classList.add('active');
+            }, 300);
+            
+            // Mantém a bandeira brilhando por um instante e redireciona (sem escurecer a tela)
+            setTimeout(() => {
+                // Ao invés de apagar a tela (fade-to-black), simplesmente vamos direto
+                // para o site principal, fazendo parecer uma transição de página única,
+                // já que o outro site deve começar a renderizar daqui.
+                window.location.href = targetUrl;
+            }, 3000); // Mais curto e direto após a bandeira montar
+        });
+    </script>
+</body>
+</html>
